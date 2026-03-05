@@ -1,0 +1,5258 @@
+
+<!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+<!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html><!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html><!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html><!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html><!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html><!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html><!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html><!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html><!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html><!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html><!-- made by rajola | code bits -->
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportyBet Clone - Login/Signup</title>
+
+<style>
+:root{
+--bg-color:#1a232c;
+--card-bg:#262d38;
+--text-color:#ffffff;
+--green-accent:#00e676;
+--input-border:#3d4652;
+--btn-gray:#4a5568;
+--btn-text:#a0aec0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background-color:var(--bg-color);
+color:var(--text-color);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:100%;
+max-width:400px;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.country-info{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.flag{width:25px;height:15px;}
+
+.change-link{
+color:var(--green-accent);
+cursor:pointer;
+text-decoration:none;
+font-size:0.9em;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+color:#ccc;
+}
+
+.form-section{display:none;}
+.active{display:block;}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+font-size:1.5em;
+}
+
+.input-group{
+position:relative;
+margin-bottom:15px;
+background:var(--card-bg);
+border:1px solid var(--input-border);
+border-radius:4px;
+display:flex;
+align-items:center;
+padding:10px;
+}
+
+.input-group.focused{border-color:var(--green-accent);}
+
+.prefix{
+padding-right:10px;
+border-right:1px solid #444;
+margin-right:10px;
+color:#ddd;
+}
+
+input{
+background:transparent;
+border:none;
+color:white;
+width:100%;
+outline:none;
+font-size:16px;
+}
+
+.checkbox-row{
+display:flex;
+gap:20px;
+margin:15px 0;
+font-size:0.9em;
+}
+
+.checkbox-item{
+display:flex;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+width:auto;
+accent-color:var(--green-accent);
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+background-color:var(--btn-gray);
+border:none;
+border-radius:4px;
+color:var(--btn-text);
+font-weight:bold;
+font-size:1em;
+cursor:pointer;
+margin-top:10px;
+}
+
+.links-row{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+font-size:0.9em;
+}
+
+.green-text{
+color:var(--green-accent);
+text-decoration:none;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:30px 0;
+position:relative;
+}
+
+.divider::before{
+content:"";
+position:absolute;
+top:50%;
+left:0;
+right:0;
+height:1px;
+background:#3d4652;
+z-index:1;
+}
+
+.divider span{
+background:var(--bg-color);
+padding:0 10px;
+position:relative;
+z-index:2;
+color:#777;
+}
+
+.footer-note{
+text-align:center;
+font-size:0.85em;
+color:#aaa;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="country-info">
+<img src="https://flagcdn.com/w40/tz.png" class="flag">
+<span>Tanzania</span>
+<a href="#" class="change-link">Change ></a>
+</div>
+<div class="close-btn">&times;</div>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginForm" class="form-section active">
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="loginPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="loginPassword" type="password" placeholder="Password">
+</div>
+
+<div class="checkbox-row">
+<label class="checkbox-item"><input type="checkbox" checked>Remember me</label>
+<label class="checkbox-item"><input type="checkbox" checked>Keep me signed in</label>
+</div>
+
+<button class="action-btn" onclick="loginUser()">Login</button>
+
+<div class="links-row">
+<a href="#" class="green-text">Forgot Password?</a>
+<a href="#" class="green-text" onclick="toggleForm('signup')">Create New Account</a>
+</div>
+
+<div class="divider"><span>Or</span></div>
+
+<div class="footer-note">
+To deactivate or reactivate your account <a href="#" class="green-text">click here</a>.
+</div>
+
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupForm" class="form-section">
+
+<h2>Join SportyBet<br>with your mobile number</h2>
+
+<div class="input-group">
+<span class="prefix">+255</span>
+<input id="signupPhone" type="tel" placeholder="Mobile Number">
+</div>
+
+<div class="input-group">
+<input id="signupPassword" type="password" placeholder="Create Password">
+</div>
+
+<button class="action-btn" onclick="signupUser()">Create Account</button>
+
+<div style="text-align:center;margin-top:25px;">
+<a href="#" class="green-text" onclick="toggleForm('login')">
+Already have an account? Log In
+</a>
+</div>
+
+</div>
+
+<!-- WALLET -->
+
+<div id="walletSection" style="display:none; text-align:center;">
+
+<h2>Wallet</h2>
+
+<p>Balance: <span id="balance">0</span> TZS</p>
+
+<input id="depositAmount" type="number" placeholder="Deposit Amount">
+<button onclick="depositMoney()" class="action-btn">Deposit</button>
+
+<br><br>
+
+<input id="withdrawAmount" type="number" placeholder="Withdraw Amount">
+<button onclick="withdrawMoney()" class="action-btn">Withdraw</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH LOGIN / SIGNUP */
+function toggleForm(type){
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+
+if(type === "signup"){
+login.classList.remove("active");
+signup.classList.add("active");
+} else {
+signup.classList.remove("active");
+login.classList.add("active");
+}
+
+}
+
+/* INPUT FOCUS STYLE */
+document.querySelectorAll("input").forEach(input => {
+input.addEventListener("focus", () => {
+input.parentElement.classList.add("focused");
+});
+input.addEventListener("blur", () => {
+input.parentElement.classList.remove("focused");
+});
+});
+
+/* DATABASE HELPERS */
+function getUsers(){
+return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function saveUsers(users){
+localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* SHOW WALLET */
+function showWallet(){
+
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "none";
+document.getElementById("walletSection").style.display = "block";
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(user){
+document.getElementById("balance").innerText = user.wallet;
+}
+
+}
+
+/* SIGNUP */
+function signupUser(){
+
+const phone = document.getElementById("signupPhone").value;
+const password = document.getElementById("signupPassword").value;
+
+if(phone === "" || password === ""){
+alert("Fill all fields");
+return;
+}
+
+let users = getUsers();
+let exist = users.find(u => u.phone === phone);
+
+if(exist){
+alert("User already exists");
+return;
+}
+
+let newUser = {
+phone: phone,
+password: password,
+wallet: 10000,
+bets: [],
+betslip: []
+};
+
+users.push(newUser);
+saveUsers(users);
+
+alert("Account created successfully");
+toggleForm("login");
+}
+
+/* LOGIN */
+function loginUser(){
+
+const phone = document.getElementById("loginPhone").value;
+const password = document.getElementById("loginPassword").value;
+
+let users = getUsers();
+let user = users.find(u => u.phone === phone && u.password === password);
+
+if(!user){
+alert("Wrong phone or password");
+return;
+}
+
+localStorage.setItem("loggedUser", phone);
+showWallet();
+}
+
+/* DEPOSIT */
+function depositMoney(){
+
+let amount = Number(document.getElementById("depositAmount").value);
+
+if(amount <= 0){
+alert("Enter amount");
+return;
+}
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+user.wallet += amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Deposit successful");
+}
+
+/* WITHDRAW */
+function withdrawMoney(){
+
+let amount = Number(document.getElementById("withdrawAmount").value);
+
+let users = getUsers();
+let user = users.find(u => u.phone === localStorage.getItem("loggedUser"));
+
+if(!user){
+alert("Login first");
+return;
+}
+
+if(amount > user.wallet){
+alert("Insufficient balance");
+return;
+}
+
+user.wallet -= amount;
+saveUsers(users);
+
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html>
+document.getElementById("balance").innerText = user.wallet;
+
+alert("Withdrawal successful");
+}
+
+/* AUTO SHOW WALLET IF LOGGED */
+if(localStorage.getItem("loggedUser")){
+showWallet();
+}
+
+</script>
+
+</body>
+</html>

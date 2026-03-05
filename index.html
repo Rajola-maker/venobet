@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetMaster - Interactive Betting UI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #1ee432;
+            --dark-bg: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-gray: #b3b3b3;
+            --accent-green: #00ff88;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            margin: 0;
+            padding-bottom: 70px;
+        }
+
+        /* Top Header */
+        header {
+            background-color: var(--primary-red);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .menu-icon{
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .logo { font-weight: bold; font-size: 1.5rem; letter-spacing: -1px; }
+        .balance-box {
+            background: rgba(0,0,0,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Navigation Tabs */
+        .nav-scroll {
+            display: flex;
+            overflow-x: auto;
+            background: #222;
+            padding: 10px 0;
+            white-space: nowrap;
+        }
+
+        .nav-item {
+            padding: 8px 20px;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .nav-item.active {
+            color: white;
+            border-bottom: 2px solid var(--accent-green);
+        }
+
+        /* Match Card */
+        .match-container { padding: 10px; }
+        
+        .section-title {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            margin: 15px 5px 10px;
+            text-transform: uppercase;
+        }
+
+        .match-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+
+        .teams { font-weight: 600; font-size: 1rem; margin-bottom: 15px; }
+        .team-row { margin: 5px 0; }
+
+        /* Odds Grid */
+        .odds-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .odd-btn {
+            background: #3d3d3d;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .odd-btn:hover { background: #4d4d4d; border: 1px solid var(--accent-green); }
+        .odd-btn.selected{ background: #ff3b3b; color: white;}
+        .odd-btn span:first-child { font-size: 0.7rem; color: var(--text-gray); }
+        .odd-btn span:last-child { font-weight: bold; color: var(); }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #111;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #333;
+        }
+
+        .b-nav-item {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.7rem;
+            text-decoration: none;
+        }
+
+        .b-nav-item i { font-size: 1.2rem; display: block; margin-bottom: 4px; }
+        .b-nav-item.active { color: #1ee432; }
+
+        .hot-badge {
+            background: orange;
+            color: black;
+            font-size: 0.6rem;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="menu-icon">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="logo">VENO<span style="color: #fff600;">BET</span></div>
+        <div class="balance-box">
+            <i class="fas fa-wallet"></i> TZS 00.00
+        </div>
+    </header>
+
+    <div class="nav-scroll">
+        <a href="#" class="nav-item active">Live</a>
+        <a href="football.html" class="nav-item">Football</a>
+        <a href="vfootball.html" class="nav-item">vFootball</a>
+        <a href="basket ball.html" class="nav-item">Basketball</a>
+        <a href="tennis.html" class="nav-item">Tennis</a>
+    </div>
+
+    <div class="match-container">
+        <div class="section-title">eFootball - Premier League <span class="hot-badge">HOT 🔥</span></div>
+
+        <div class="match-card">
+            <div class="match-header">
+                <span>Today 20:30 | ID: 2161</span>
+                <span><i class="far fa-chart-bar"></i></span>
+            </div>
+            <div class="teams">
+                <div class="team-row"> Killax</div>
+                <div class="team-row">Chuji</div>
+            </div>
+            <div class="odds-grid">
+                <button class="odd-btn"><span>1</span><span>1.90</span></button>
+                <button class="odd-btn"><span>X</span><span>2.50</span></button>
+                <button class="odd-btn"><span>2</span><span>1.08</span></button>
+            </div>
+        </div>
+
+        <div class="match-card">
+            <div class="match-header">
+                <span>Today 22:00 | ID: 2162</span>
+                <span><i class="far fa-chart-bar"></i></span>
+            </div>
+            <div class="teams">
+                <div class="team-row">Vetty</div>
+                <div class="team-row">Allien</div>
+            </div>
+            <div class="odds-grid">
+                <button class="odd-btn"><span>1</span><span>1.03</span></button>
+                <button class="odd-btn"><span>X</span><span>1.20</span></button>
+                <button class="odd-btn"><span>2</span><span>1.06</span></button>
+            </div>
+        </div>
+        <div class="match-card">
+            <div class="match-header">
+                <span>March 6 20:30 | ID: 2163</span>
+                <span><i class="far fa-chart-bar"></i></span>
+            </div>
+            <div class="teams">
+                <div class="team-row">Ndindi</div>
+                <div class="team-row">Dayron</div>
+            </div>
+            <div class="odds-grid">
+                <button class="odd-btn"><span>1</span><span>1.1</span></button>
+                <button class="odd-btn"><span>X</span><span>1.5</span></button>
+                <button class="odd-btn"><span>2</span><span>1.04</span></button>
+            </div>
+        </div>
+        <div class="match-card">
+            <div class="match-header">
+               <span>March 6 22:00 ID: 2164</span>
+               <span><i class="far fa-chart-bar"></i></span>
+            </div>
+            <div class="teams">
+                <div class="team-row">rajola</div>
+                <div class="team-row">Luckson</div>
+            </div>
+            <div class="odds-grid">
+                <button class="odd-btn"><span>1</span><span>1.03</span></button>
+                <button class="odd-btn"><span>X</span><span>2.13</span></button>
+                <button class="odd-btn"><span>2</span><span>2.01</span></button>
+            </div>
+        </div>
+        <div class="match-card">
+            <div class="match-header">
+                <span>March 7 20:30 | ID: 2165</span>
+                <span><i class="far fa-chart-bar"></i></span>
+            </div>
+            <div class="teams">
+                <div class="team-row">eMbappi</div>
+                <div class="team-row">Cools</div>
+            </div>
+            <div class="odds-grid">
+                <button class="odd-btn"><span>1</span><span>1.02</span></button>
+                <button class="odd-btn"><span>X</span><span>4.02</span></button>
+                <button class="odd-btn"><span>2</span><span>5.43</span></button>
+            </div>
+        </div>
+        <div class="match-card">
+            <div class="match-header">
+                <span>March 7 22:00 | ID: 2166</span>
+                <span><i class="far fa-chart-bar"></i></span>
+            </div>
+            <div class="teams">
+                <div class="team-row">It's Atlas</div>
+                <div class="team-row">Wabanga</div>
+            </div>
+            <div class="odds-grid">
+                <button class="odd-btn"><span>1</span><span>1.04</span></button>
+                <button class="odd-btn"><span>X</span><span>1.03</span></button>
+                <button class="odd-btn"><span>2</span><span>1.04</span></button>
+            </div>
+        </div>
+        <div class="match-card">
+            <div class="match-header">
+                <span>March 8 22:00 | ID: 2167</span>
+                <span><i class="far fa-chart-bar"></i></span>
+            </div>
+            <div class="teams">
+                <div class="team-row">e tron</div>
+                <div class="team-row">Dixer</div>
+            </div>
+            <div class="odds-grid">
+                <button class="odd-btn"><span>1</span><span>1.09</span></button>
+                <button class="odd-btn"><span>X</span><span>1.5</span></button>
+                <button class="odd-btn"><span>2</span><span>1.01</span></button>
+            </div>
+        </div>
+    <nav class="bottom-nav">
+        <a href="sports.html" class="b-nav-item active"><i class="fas fa-volleyball-ball"></i>Sports</a>
+        <a href="azmenu.html" class="b-nav-item"><i class="fas fa-list"></i>AZ Menu</a>
+        <a href="games.html" class="b-nav-item"><i class="fas fa-gamepad"></i>Games</a>
+        <a href="mybets.html" class="b-nav-item"><i class="fas fa-receipt"></i>My Bets</a>
+        <a href="me.html" class="b-nav-item"><i class="fas fa-user"></i>Me</a>
+    </nav>
+
+    <script>
+       function openDrawer(){
+    document.getElementById("drawer").style.width = "250px";
+}
+
+const items = document.querySelectorAll('.b-nav-item');
+items.forEach(item => {
+    item.addEventListener('click', function() {
+        items.forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+const odds = document.querySelectorAll('.odd-btn');
+
+odds.forEach(btn => {
+    btn.addEventListener('click', function() {
+
+        if (this.classList.contains('selected')) {
+            this.classList.remove('selected');
+            this.style.background = '#3d3d3d';
+            this.style.color = 'white';
+            return;
+        }
+
+        this.parentElement.querySelectorAll('.odd-btn').forEach(b => {
+            b.classList.remove('selected');
+            b.style.background = '#3d3d3d';
+            b.style.color = 'white';
+        });
+
+        this.classList.add('selected');
+        this.style.background = '#00ff88';
+        this.style.color = 'white';
+
+    });
+});
+    </script>
+</body>
+</html>
